@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+
+  charity-db:
+    image: postgres
+    container_name: clothing_store_db
+    environment:
+      POSTGRES_DB: clothing_store
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 20061016
+    ports:
+      - "5432:5432"
+
+  charity-test-db:
+    image: postgres
+    container_name: clothing_store_app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/clothing_store
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 20061016
+    ports:
+      - "5432:5432"
+
